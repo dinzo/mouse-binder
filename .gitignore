@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+
+# Image-generation intermediates; the transparent v2 source and final icon are tracked.
+assets/mouse-binder-icon-source.png
+assets/mouse-binder-icon-source-v2.png
+assets/mouse-binder-icon.png

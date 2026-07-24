@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Mouse Binder"
+    Manufacturer="Mouse Binder"
+    Version="1.0.0"
+    UpgradeCode="A426EE0C-D49C-4F4A-B741-AF5D0F760456"
+    Scope="perUser"
+    InstallerVersion="500"
+    Compressed="yes">
+
+    <SummaryInformation
+      Description="Installs Mouse Binder for the current Windows user."
+      Manufacturer="Mouse Binder" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of Mouse Binder is already installed."
+      Schedule="afterInstallInitialize" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="MouseBinderIcon" SourceFile="..\assets\mouse-binder.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MouseBinderIcon" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="LocalProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Mouse Binder" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Mouse Binder" />
+    </StandardDirectory>
+
+    <Feature
+      Id="MainFeature"
+      Title="Mouse Binder"
+      Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="ApplicationFiles" Guid="*">
+        <File
+          Id="MouseBinderExecutable"
+          Source="$(var.PublishDir)\MouseBinder.exe"
+          KeyPath="yes" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\Microsoft\Windows\CurrentVersion\Run"
+          Name="MouseBinder"
+          Value="&quot;[#MouseBinderExecutable]&quot; --minimized"
+          Type="string" />
+      </Component>
+
+      <Component Id="StartMenuShortcut" Guid="*">
+        <Shortcut
+          Id="ApplicationStartMenuShortcut"
+          Directory="ApplicationProgramsFolder"
+          Name="Mouse Binder"
+          Description="Configure the global mouse button binding"
+          Target="[#MouseBinderExecutable]"
+          WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder
+          Id="RemoveApplicationProgramsFolder"
+          Directory="ApplicationProgramsFolder"
+          On="uninstall" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\MouseBinder"
+          Name="StartMenuShortcut"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

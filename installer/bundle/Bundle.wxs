@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix
+  xmlns="http://wixtoolset.org/schemas/v4/wxs"
+  xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+
+  <Bundle
+    Name="Mouse Binder"
+    Manufacturer="Mouse Binder"
+    Version="1.0.0.0"
+    UpgradeCode="455B23A5-F7F8-40A3-B4DA-5E1148100EA0"
+    IconSourceFile="..\..\assets\mouse-binder.ico"
+    Compressed="yes"
+    DisableModify="yes">
+
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication
+        Theme="hyperlinkLicense"
+        LicenseUrl=""
+        LogoFile="..\..\assets\mouse-binder-icon-master.png"
+        ShowVersion="yes" />
+    </BootstrapperApplication>
+
+    <Chain>
+      <MsiPackage
+        SourceFile="$(var.MsiPath)"
+        Visible="no" />
+    </Chain>
+  </Bundle>
+</Wix>
+
