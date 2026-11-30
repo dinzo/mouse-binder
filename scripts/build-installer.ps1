@@ -68,22 +68,22 @@ Invoke-DotNetProcess `
 $installerBuildPath = Join-Path $projectRoot "installer\bin\x64\Release"
 $builtInstaller = Get-ChildItem `
     -LiteralPath $installerBuildPath `
-    -Filter "MouseBinder-Setup-1.0.0.msi" `
+    -Filter "MouseBinder-Setup-1.0.1.msi" `
     -File `
     -Recurse |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
 
 if ($null -eq $builtInstaller) {
-    throw "Installer build completed without producing MouseBinder-Setup-1.0.0.msi."
+    throw "Installer build completed without producing MouseBinder-Setup-1.0.1.msi."
 }
 
 New-Item -ItemType Directory -Path $installerOutputPath -Force | Out-Null
 Copy-Item -LiteralPath $builtInstaller.FullName `
-    -Destination (Join-Path $installerOutputPath "MouseBinder-Setup-1.0.0.msi") `
+    -Destination (Join-Path $installerOutputPath "MouseBinder-Setup-1.0.1.msi") `
     -Force
 
-$distributedMsi = Join-Path $installerOutputPath "MouseBinder-Setup-1.0.0.msi"
+$distributedMsi = Join-Path $installerOutputPath "MouseBinder-Setup-1.0.1.msi"
 
 Invoke-DotNetProcess `
     -Arguments @(
@@ -107,19 +107,19 @@ Invoke-DotNetProcess `
 $bundleBuildPath = Join-Path $projectRoot "installer\bundle\bin\x64\Release"
 $builtSetup = Get-ChildItem `
     -LiteralPath $bundleBuildPath `
-    -Filter "MouseBinder-Setup-1.0.0.exe" `
+    -Filter "MouseBinder-Setup-1.0.1.exe" `
     -File `
     -Recurse |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
 
 if ($null -eq $builtSetup) {
-    throw "Setup build completed without producing MouseBinder-Setup-1.0.0.exe."
+    throw "Setup build completed without producing MouseBinder-Setup-1.0.1.exe."
 }
 
 Copy-Item -LiteralPath $builtSetup.FullName `
-    -Destination (Join-Path $installerOutputPath "MouseBinder-Setup-1.0.0.exe") `
+    -Destination (Join-Path $installerOutputPath "MouseBinder-Setup-1.0.1.exe") `
     -Force
 
-Write-Host "Built setup at $installerOutputPath\MouseBinder-Setup-1.0.0.exe"
-Write-Host "Built MSI at $installerOutputPath\MouseBinder-Setup-1.0.0.msi"
+Write-Host "Built setup at $installerOutputPath\MouseBinder-Setup-1.0.1.exe"
+Write-Host "Built MSI at $installerOutputPath\MouseBinder-Setup-1.0.1.msi"

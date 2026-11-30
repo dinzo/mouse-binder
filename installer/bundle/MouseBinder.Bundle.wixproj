@@ -1,9 +1,9 @@
 <Project Sdk="WixToolset.Sdk/5.0.2">
   <PropertyGroup>
     <OutputType>Bundle</OutputType>
-    <OutputName>MouseBinder-Setup-1.0.0</OutputName>
+    <OutputName>MouseBinder-Setup-1.0.1</OutputName>
     <Platform>x64</Platform>
-    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildThisFileDirectory)..\..\dist\installer\MouseBinder-Setup-1.0.0.msi</MsiPath>
+    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildThisFileDirectory)..\..\dist\installer\MouseBinder-Setup-1.0.1.msi</MsiPath>
     <DefineConstants>MsiPath=$(MsiPath)</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
@@ -12,4 +12,3 @@
       Version="5.0.2" />
   </ItemGroup>
 </Project>
-

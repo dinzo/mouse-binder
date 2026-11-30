@@ -10,7 +10,9 @@ internal sealed class MouseBinderApplicationContext : ApplicationContext
     private readonly MainForm _mainForm;
     private readonly NotifyIcon _notifyIcon;
     private readonly ToolStripMenuItem _enabledMenuItem;
+    private readonly System.Windows.Forms.Timer? _startupHookRefreshTimer;
     private BindingSettings _settings;
+    private int _startupRefreshNumber;
     private bool _disposed;
 
     internal MouseBinderApplicationContext(bool startMinimized)
@@ -46,6 +48,16 @@ internal sealed class MouseBinderApplicationContext : ApplicationContext
         };
         _notifyIcon.DoubleClick += (_, _) => ShowSettings();
         _binding.ActivationChanged += BindingOnActivationChanged;
+
+        if (startMinimized)
+        {
+            _startupHookRefreshTimer = new System.Windows.Forms.Timer
+            {
+                Interval = 10_000
+            };
+            _startupHookRefreshTimer.Tick += StartupHookRefreshTimerOnTick;
+            _startupHookRefreshTimer.Start();
+        }
 
         if (!string.IsNullOrWhiteSpace(loaded.Warning))
         {
@@ -84,6 +96,7 @@ internal sealed class MouseBinderApplicationContext : ApplicationContext
             _settingsStore.Save(settings);
             _settings = settings.Copy();
             _binding.Apply(_settings);
+            _binding.RefreshHooks();
             _enabledMenuItem.CheckedChanged -= EnabledMenuItemOnCheckedChanged;
             _enabledMenuItem.Checked = _settings.Enabled;
             _enabledMenuItem.CheckedChanged += EnabledMenuItemOnCheckedChanged;
@@ -97,6 +110,36 @@ internal sealed class MouseBinderApplicationContext : ApplicationContext
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
             throw;
+        }
+    }
+
+    private void StartupHookRefreshTimerOnTick(object? sender, EventArgs eventArgs)
+    {
+        // Login programs do not start in a deterministic order. Reinstalling our
+        // hooks after startup keeps Mouse Binder ahead of mouse-vendor software
+        // that launches later and would otherwise consume Mouse4 first.
+        try
+        {
+            _binding.RefreshHooks();
+        }
+        catch (Exception exception)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                $"The startup hook refresh failed: {exception.Message}");
+        }
+
+        _startupRefreshNumber++;
+        switch (_startupRefreshNumber)
+        {
+            case 1:
+                _startupHookRefreshTimer!.Interval = 20_000;
+                break;
+            case 2:
+                _startupHookRefreshTimer!.Interval = 30_000;
+                break;
+            default:
+                _startupHookRefreshTimer!.Stop();
+                break;
         }
     }
 
@@ -146,6 +189,8 @@ internal sealed class MouseBinderApplicationContext : ApplicationContext
         {
             _disposed = true;
             _binding.Dispose();
+            _startupHookRefreshTimer?.Stop();
+            _startupHookRefreshTimer?.Dispose();
             _notifyIcon.Visible = false;
             _notifyIcon.Dispose();
             _mainForm.Dispose();

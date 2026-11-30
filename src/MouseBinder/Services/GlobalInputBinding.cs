@@ -20,7 +20,11 @@ internal sealed class GlobalInputBinding : IDisposable
         NativeMethods.ValidateInputStructureSize();
         _mouseCallback = MouseHookCallback;
         _keyboardCallback = KeyboardHookCallback;
+        InstallHooks();
+    }
 
+    private void InstallHooks()
+    {
         var moduleHandle = NativeMethods.GetModuleHandle(null);
         _mouseHook = NativeMethods.SetWindowsHookEx(
             NativeMethods.WH_MOUSE_LL,
@@ -59,6 +63,16 @@ internal sealed class GlobalInputBinding : IDisposable
         ReleaseTarget();
         _sourceIsDown = false;
         _settings = settings.Copy();
+    }
+
+    internal void RefreshHooks()
+    {
+        ObjectDisposedException.ThrowIf(_disposed, this);
+
+        ReleaseTarget();
+        _sourceIsDown = false;
+        UninstallHooks();
+        InstallHooks();
     }
 
     private nint MouseHookCallback(int nCode, nint wParam, nint lParam)
@@ -247,7 +261,11 @@ internal sealed class GlobalInputBinding : IDisposable
 
         _disposed = true;
         ReleaseTarget();
+        UninstallHooks();
+    }
 
+    private void UninstallHooks()
+    {
         if (_mouseHook != nint.Zero)
         {
             NativeMethods.UnhookWindowsHookEx(_mouseHook);

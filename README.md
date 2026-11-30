@@ -18,7 +18,7 @@ Wispr Flow push-to-talk works correctly.
 
 ## Install
 
-Download `MouseBinder-Setup-1.0.0.exe` from the
+Download `MouseBinder-Setup-1.0.1.exe` from the
 [latest GitHub release](https://github.com/dinzo/mouse-binder/releases/latest).
 The branded setup:
 
@@ -86,8 +86,8 @@ dotnet build .\MouseBinder.sln
 
 The publish script creates a self-contained, single-file Windows x64 executable
 under `dist\standalone-win-x64`, so the target PC does not need .NET installed.
-The installer script creates the branded `MouseBinder-Setup-1.0.0.exe` and a
-deployment-friendly `MouseBinder-Setup-1.0.0.msi` under `dist\installer`.
+The installer script creates the branded `MouseBinder-Setup-1.0.1.exe` and a
+deployment-friendly `MouseBinder-Setup-1.0.1.msi` under `dist\installer`.
 
 ## How it works
 

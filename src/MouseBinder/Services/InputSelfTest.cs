@@ -27,6 +27,7 @@ internal static class InputSelfTest
         private readonly HashSet<(ushort Key, bool Down)> _observedEvents = [];
         private nint _keyboardHook;
         private int _ticks;
+        private int _testPass;
         private bool _inputSent;
 
         internal SelfTestContext()
@@ -90,6 +91,16 @@ internal static class InputSelfTest
                 _observedEvents.Contains(((ushort)Keys.F13, true)) &&
                 _observedEvents.Contains(((ushort)Keys.F13, false)) &&
                 _observedEvents.Contains((NativeMethods.VK_LSHIFT, false));
+
+            if (Succeeded && _testPass == 0)
+            {
+                _binding.RefreshHooks();
+                _observedEvents.Clear();
+                _inputSent = false;
+                _testPass++;
+                Succeeded = false;
+                return;
+            }
 
             if (Succeeded || _ticks >= 40)
             {

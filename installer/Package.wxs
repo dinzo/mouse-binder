@@ -3,7 +3,7 @@
   <Package
     Name="Mouse Binder"
     Manufacturer="Mouse Binder"
-    Version="1.0.0"
+    Version="1.0.1"
     UpgradeCode="A426EE0C-D49C-4F4A-B741-AF5D0F760456"
     Scope="perUser"
     InstallerVersion="500"

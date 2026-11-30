@@ -6,7 +6,7 @@
   <Bundle
     Name="Mouse Binder"
     Manufacturer="Mouse Binder"
-    Version="1.0.0.0"
+    Version="1.0.1.0"
     UpgradeCode="455B23A5-F7F8-40A3-B4DA-5E1148100EA0"
     IconSourceFile="..\..\assets\mouse-binder.ico"
     Compressed="yes"
@@ -27,4 +27,3 @@
     </Chain>
   </Bundle>
 </Wix>
-
